@@ -3,249 +3,997 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Pocket Barn: Farming Game | Erik Media</title>
-<meta name="description" content="Pocket Barn is a cozy clay-style farming game for your phone. Grow 15 crops, fill orders, hire farmhands and run farm machines. Free to play.">
+<title>Erik Media — Cozy Clay-Style Pocket Games</title>
+<meta name="description" content="Erik Media creates cozy, handcrafted clay-style mobile games: Pocket Barn (farming sim), Pocket Depot (warehouse tycoon, in closed testing), and Pocket Airways (coming soon).">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Pocket Barn: Farming Game">
-<meta property="og:description" content="A cozy clay-style farming game for your phone. Grow. Harvest. Build.">
+<meta property="og:title" content="Erik Media — Cozy Clay-Style Pocket Games">
+<meta property="og:description" content="Explore Pocket Barn, Pocket Depot, and Pocket Airways — relaxing, handcrafted management sims for your phone.">
 <meta property="og:image" content="https://erikmedia.github.io/img/social.jpg">
 <meta property="og:url" content="https://erikmedia.github.io/">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#e9f0c4">
 <link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,800;9..144,900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <script>document.documentElement.classList.add("js")</script>
 <style>
 :root {
   --ink: #3b2416;
   --ink-soft: #6b4d3a;
   --cream: #fbf8e4;
+  --cream-deep: #f2ebd2;
+  --card: #ffffff;
+
+  /* Barn palette */
   --leaf: #dfeab3;
   --leaf-deep: #5b9a3b;
   --barn: #c4432b;
   --barn-dark: #9d3220;
-  --card: #ffffff;
-  --radius: 22px;
-  --shadow: 0 10px 28px rgba(59, 36, 22, .14);
-  --serif: "Iowan Old Style", "Palatino Linotype", Georgia, "Times New Roman", serif;
-  --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+
+  /* Depot palette */
+  --depot-bg: #faece0;
+  --depot: #d96432;
+  --depot-dark: #a9441b;
+  --depot-gold: #e5a324;
+
+  /* Airways palette */
+  --sky-bg: #e2f1fa;
+  --air: #2673aa;
+  --air-dark: #19517a;
+
+  --radius: 24px;
+  --shadow: 0 14px 34px rgba(59, 36, 22, .12);
+  --shadow-lg: 0 24px 54px rgba(59, 36, 22, .18);
+  --serif: "Fraunces", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+  --sans: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 }
+
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
 body {
-  margin: 0; font-family: var(--sans); color: var(--ink); line-height: 1.6;
-  background: linear-gradient(180deg, var(--leaf) 0, var(--cream) 560px, var(--cream) 100%);
+  margin: 0;
+  font-family: var(--sans);
+  color: var(--ink);
+  line-height: 1.65;
+  background: var(--cream);
+  position: relative;
+  overflow-x: hidden;
 }
 img { max-width: 100%; height: auto; display: block; }
 a { color: var(--barn-dark); }
-.wrap { width: min(1120px, 100% - 2.5rem); margin-inline: auto; }
-.skip { position: absolute; left: -999px; top: 0; background: #fff; padding: .6rem 1rem; z-index: 10; }
-.skip:focus { left: .5rem; top: .5rem; }
-:focus-visible { outline: 3px solid var(--barn); outline-offset: 3px; border-radius: 6px; }
 
-/* header */
-header.top { display: flex; align-items: center; justify-content: space-between; padding: 1.1rem 0; gap: 1rem; flex-wrap: wrap; }
-.brand { display: flex; align-items: center; gap: .7rem; font-family: var(--serif); font-weight: 800; font-size: 1.2rem; color: var(--ink); text-decoration: none; }
-.brand img { width: 40px; height: 40px; border-radius: 10px; box-shadow: 0 3px 8px rgba(59, 36, 22, .25); }
-nav a { margin-left: 1.4rem; color: var(--ink); text-decoration: none; font-weight: 600; font-size: .98rem; }
-nav a:hover { color: var(--barn); text-decoration: underline; text-underline-offset: 4px; }
+.wrap { width: min(1160px, 100% - 2.5rem); margin-inline: auto; }
+.skip { position: absolute; left: -999px; top: 0; background: #fff; padding: .6rem 1rem; z-index: 100; border-radius: 8px; }
+.skip:focus { left: .75rem; top: .75rem; }
+:focus-visible { outline: 3px solid var(--barn); outline-offset: 3px; border-radius: 8px; }
 
-/* hero */
-.hero { display: grid; grid-template-columns: 1.1fr .9fr; gap: 2.5rem; align-items: center; padding: 2.2rem 0 3.5rem; }
-.eyebrow { display: inline-block; background: var(--barn); color: #fff; font-weight: 700; font-size: .85rem; letter-spacing: .04em; padding: .35rem .9rem; border-radius: 999px; box-shadow: 0 4px 0 var(--barn-dark); }
-h1 { font-family: var(--serif); font-size: clamp(2.6rem, 7vw, 4.6rem); line-height: 1.04; margin: 1rem 0 .6rem; letter-spacing: -.01em; }
-h1 span { color: var(--barn); display: block; }
-.lead { font-size: 1.2rem; color: var(--ink-soft); max-width: 34rem; margin: 0 0 1.6rem; }
-.cta { display: flex; flex-wrap: wrap; gap: .9rem; align-items: center; }
-.btn { display: inline-flex; align-items: center; gap: .6rem; background: var(--barn); color: #fff; font-weight: 800; font-size: 1.05rem; padding: .95rem 1.7rem; border-radius: 16px; text-decoration: none; box-shadow: 0 6px 0 var(--barn-dark), 0 12px 22px rgba(157, 50, 32, .3); transition: transform .12s ease, box-shadow .12s ease; }
-.btn:hover { transform: translateY(2px); box-shadow: 0 4px 0 var(--barn-dark), 0 8px 16px rgba(157, 50, 32, .3); }
-.btn.ghost { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 2px var(--ink); }
-.btn.ghost:hover { background: rgba(255,255,255,.5); }
-.note { margin-top: 1rem; font-size: .92rem; color: var(--ink-soft); }
-.hero-art { position: relative; justify-self: center; width: min(360px, 78vw); }
-.hero-art img { border-radius: 30px; box-shadow: var(--shadow); transform: rotate(2.5deg); background: #fff; }
-.hero-art::before { content: ""; position: absolute; inset: -8% -10% -6% -8%; background: radial-gradient(closest-side, rgba(91,154,59,.35), transparent); z-index: -1; }
-
-/* facts strip */
-.facts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin: 0 0 4rem; padding: 0; list-style: none; }
-.facts li { background: var(--card); border-radius: var(--radius); box-shadow: var(--shadow); text-align: center; padding: 1.2rem .8rem; }
-.facts b { display: block; font-family: var(--serif); font-size: 2.1rem; line-height: 1.1; color: var(--barn); }
-.facts span { color: var(--ink-soft); font-size: .95rem; }
-
-/* sections */
-section { margin-bottom: 4.5rem; }
-h2 { font-family: var(--serif); font-size: clamp(1.8rem, 4.5vw, 2.6rem); margin: 0 0 .5rem; }
-.sub { color: var(--ink-soft); max-width: 40rem; margin: 0 0 2rem; font-size: 1.08rem; }
-.grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; }
-.card { background: var(--card); border-radius: var(--radius); box-shadow: var(--shadow); padding: 1.5rem; }
-.card .ic { width: 52px; height: 52px; display: grid; place-items: center; font-size: 1.7rem; background: var(--leaf); border-radius: 16px; margin-bottom: .9rem; }
-.card h3 { font-family: var(--serif); font-size: 1.28rem; margin: 0 0 .4rem; }
-.card p { margin: 0; color: var(--ink-soft); }
-
-/* screenshots */
-.shots { display: flex; gap: 1.1rem; overflow-x: auto; padding: .6rem .2rem 1.4rem; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; }
-.shots figure { flex: 0 0 auto; width: min(250px, 62vw); margin: 0; scroll-snap-align: start; }
-.shots img { border-radius: 22px; box-shadow: var(--shadow); background: #fff; }
-.shots figcaption { text-align: center; font-weight: 700; font-size: .95rem; margin-top: .6rem; }
-
-/* closing band */
-.band { background: var(--ink); color: var(--cream); border-radius: 28px; padding: 3rem 1.5rem; text-align: center; box-shadow: var(--shadow); }
-.band h2 { color: var(--cream); }
-.band p { color: #e8dcc0; max-width: 34rem; margin: 0 auto 1.6rem; }
-
-footer { padding: 2rem 0 3rem; text-align: center; color: var(--ink-soft); font-size: .95rem; }
-footer a { margin: 0 .7rem; }
-
-@media (max-width: 860px) {
-  .hero { grid-template-columns: 1fr; text-align: center; padding-bottom: 2.5rem; }
-  .lead { margin-inline: auto; }
-  .cta { justify-content: center; }
-  .facts { grid-template-columns: repeat(2, 1fr); }
-  .grid { grid-template-columns: 1fr 1fr; }
-  nav { display: none; }
+/* Scroll progress bar */
+.scroll-progress {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  height: 4px;
+  z-index: 60;
+  background: rgba(59, 36, 22, .08);
+  pointer-events: none;
 }
-@media (max-width: 560px) { .grid { grid-template-columns: 1fr; } }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .btn { transition: none; } }
+.scroll-progress-bar {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--barn), var(--depot), var(--air));
+  transform-origin: left center;
+}
 
-/* parallax layers */
-body { position: relative; overflow-x: hidden; }
-.sky { position: absolute; inset: 0 0 auto 0; height: 1000px; overflow: hidden; pointer-events: none; z-index: 0; }
-.sky > * { position: absolute; will-change: transform; }
-.cloud { background: rgba(255,255,255,.75); border-radius: 999px; filter: blur(.3px); }
-.cloud::before, .cloud::after { content: ""; position: absolute; background: inherit; border-radius: 50%; }
-.c1 { width: 150px; height: 44px; left: 6%; top: 90px; }
-.c1::before { width: 70px; height: 70px; left: 24px; top: -34px; }
-.c1::after { width: 52px; height: 52px; left: 78px; top: -22px; }
-.c2 { width: 110px; height: 34px; right: 9%; top: 150px; opacity: .85; }
-.c2::before { width: 54px; height: 54px; left: 16px; top: -26px; }
-.c2::after { width: 40px; height: 40px; left: 56px; top: -16px; }
-.c3 { width: 90px; height: 28px; left: 42%; top: 40px; opacity: .7; }
-.c3::before { width: 44px; height: 44px; left: 12px; top: -22px; }
-.c3::after { width: 32px; height: 32px; left: 46px; top: -12px; }
-.hills { left: -5%; width: 110%; }
+/* Sticky / Floating Header */
+header.top {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  background: rgba(251, 248, 228, .84);
+  border-bottom: 1px solid rgba(59, 36, 22, .08);
+}
+.top-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: .85rem 0;
+  gap: 1rem;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+  font-family: var(--serif);
+  font-weight: 800;
+  font-size: 1.25rem;
+  color: var(--ink);
+  text-decoration: none;
+  letter-spacing: -.01em;
+}
+.brand img {
+  width: 40px;
+  height: 40px;
+  border-radius: 11px;
+  box-shadow: 0 4px 10px rgba(59, 36, 22, .22);
+}
+nav.main-nav {
+  display: flex;
+  align-items: center;
+  gap: .35rem;
+}
+nav.main-nav a {
+  color: var(--ink);
+  text-decoration: none;
+  font-weight: 700;
+  font-size: .92rem;
+  padding: .45rem .85rem;
+  border-radius: 999px;
+  transition: background .18s ease, color .18s ease;
+}
+nav.main-nav a:hover {
+  background: rgba(59, 36, 22, .07);
+  color: var(--barn-dark);
+}
+
+/* Hero Parallax Stage */
+.hero-stage {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(180deg, #d8ecfa 0%, #eaf3d2 58%, var(--cream) 100%);
+  padding: 3.2rem 0 7.5rem;
+}
+.parallax-sky {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+.parallax-sky > * {
+  position: absolute;
+  will-change: transform;
+}
+.sun-glow {
+  width: 340px;
+  height: 340px;
+  border-radius: 50%;
+  right: 8%;
+  top: -60px;
+  background: radial-gradient(circle, rgba(255, 236, 168, .85) 0%, rgba(255, 236, 168, 0) 70%);
+}
+.cloud {
+  background: rgba(255, 255, 255, .82);
+  border-radius: 999px;
+  box-shadow: 0 8px 20px rgba(38, 115, 170, .06);
+}
+.cloud::before, .cloud::after {
+  content: "";
+  position: absolute;
+  background: inherit;
+  border-radius: 50%;
+}
+.c1 { width: 170px; height: 48px; left: 4%; top: 48px; }
+.c1::before { width: 78px; height: 78px; left: 26px; top: -38px; }
+.c1::after { width: 58px; height: 58px; left: 88px; top: -24px; }
+
+.c2 { width: 120px; height: 36px; right: 12%; top: 82px; opacity: .9; }
+.c2::before { width: 56px; height: 56px; left: 18px; top: -28px; }
+.c2::after { width: 42px; height: 42px; left: 62px; top: -18px; }
+
+.c3 { width: 100px; height: 30px; left: 44%; top: 28px; opacity: .75; }
+.c3::before { width: 48px; height: 48px; left: 14px; top: -24px; }
+.c3::after { width: 34px; height: 34px; left: 50px; top: -14px; }
+
+.hills { left: -4%; width: 108%; bottom: -4px; }
 .hills svg { display: block; width: 100%; height: auto; }
-.h1 { top: 610px; } .h2 { top: 655px; } .h3 { top: 705px; }
-.float { position: absolute; font-size: 2.2rem; filter: drop-shadow(0 4px 4px rgba(59,36,22,.22)); will-change: transform; z-index: 1; }
-header.top, main, footer { position: relative; z-index: 2; }
-.hero { position: relative; }
-.f1 { left: 2%; top: 4%; } .f2 { right: 3%; top: 56%; } .f3 { left: 44%; bottom: 2%; font-size: 1.8rem; } .f4 { left: 47%; top: 6%; font-size: 1.9rem; }
-.js .reveal { opacity: 0; transform: translateY(28px); transition: opacity .6s ease, transform .6s ease; }
-.js .reveal.in { opacity: 1; transform: none; }
-@media (max-width: 860px) { .f2, .f4 { display: none; } .h1 { top: 800px; } .h2 { top: 840px; } .h3 { top: 880px; } }
-@media (prefers-reduced-motion: reduce) { .js .reveal { opacity: 1; transform: none; transition: none; } }
+.h1 { bottom: 52px; }
+.h2 { bottom: 22px; }
+.h3 { bottom: -6px; }
+
+.hero-grid {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: 1.05fr .95fr;
+  gap: 2.8rem;
+  align-items: center;
+}
+.studio-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  font-weight: 800;
+  font-size: .84rem;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--barn-dark);
+  background: rgba(255, 255, 255, .75);
+  border: 1px solid rgba(59, 36, 22, .12);
+  padding: .4rem .95rem;
+  border-radius: 999px;
+}
+h1 {
+  font-family: var(--serif);
+  font-size: clamp(2.6rem, 6vw, 4.35rem);
+  line-height: 1.04;
+  margin: 1rem 0 .9rem;
+  letter-spacing: -.02em;
+}
+h1 span {
+  color: var(--barn);
+  display: block;
+}
+.hero-lead {
+  font-size: 1.15rem;
+  color: var(--ink-soft);
+  max-width: 34rem;
+  margin: 0 0 1.8rem;
+}
+.hero-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .75rem;
+}
+.jump-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: .55rem;
+  padding: .75rem 1.2rem;
+  border-radius: 16px;
+  font-weight: 800;
+  font-size: .95rem;
+  text-decoration: none;
+  color: #fff;
+  box-shadow: 0 5px 0 rgba(0, 0, 0, .18), 0 10px 20px rgba(59, 36, 22, .14);
+  transition: transform .15s ease, box-shadow .15s ease;
+}
+.jump-pill:hover {
+  transform: translateY(2px);
+  box-shadow: 0 3px 0 rgba(0, 0, 0, .18), 0 6px 12px rgba(59, 36, 22, .14);
+}
+.jump-pill.barn { background: var(--barn); box-shadow: 0 5px 0 var(--barn-dark), 0 10px 20px rgba(157, 50, 32, .24); }
+.jump-pill.depot { background: var(--depot); box-shadow: 0 5px 0 var(--depot-dark), 0 10px 20px rgba(169, 68, 27, .24); }
+.jump-pill.air { background: var(--air); box-shadow: 0 5px 0 var(--air-dark), 0 10px 20px rgba(25, 81, 122, .24); }
+.jump-pill small {
+  font-weight: 700;
+  font-size: .72rem;
+  opacity: .9;
+  background: rgba(255, 255, 255, .2);
+  padding: .12rem .45rem;
+  border-radius: 999px;
+}
+
+/* 3D Interactive Parallax Collage in Hero */
+.hero-collage {
+  position: relative;
+  height: 430px;
+  perspective: 1100px;
+  transform-style: preserve-3d;
+}
+.collage-card {
+  position: absolute;
+  border-radius: 22px;
+  overflow: hidden;
+  background: #fff;
+  border: 4px solid #fff;
+  box-shadow: var(--shadow-lg);
+  will-change: transform;
+  transition: box-shadow .25s ease;
+}
+.collage-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.collage-tag {
+  position: absolute;
+  left: 10px;
+  bottom: 10px;
+  background: rgba(59, 36, 22, .86);
+  color: #fff;
+  font-size: .76rem;
+  font-weight: 800;
+  padding: .28rem .65rem;
+  border-radius: 999px;
+  backdrop-filter: blur(6px);
+}
+.cc-barn {
+  width: 210px;
+  height: 330px;
+  left: 2%;
+  top: 32px;
+  transform: rotate(-4deg);
+  z-index: 2;
+}
+.cc-depot {
+  width: 300px;
+  height: 165px;
+  right: 2%;
+  top: 18px;
+  transform: rotate(3deg);
+  z-index: 3;
+}
+.cc-air {
+  width: 280px;
+  height: 175px;
+  right: 6%;
+  bottom: 14px;
+  transform: rotate(-2deg);
+  z-index: 4;
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: .55rem;
+  background: var(--barn);
+  color: #fff;
+  font-weight: 800;
+  font-size: 1rem;
+  padding: .9rem 1.55rem;
+  border-radius: 16px;
+  text-decoration: none;
+  box-shadow: 0 5px 0 var(--barn-dark), 0 12px 22px rgba(157, 50, 32, .25);
+  transition: transform .14s ease, box-shadow .14s ease;
+}
+.btn:hover {
+  transform: translateY(2px);
+  box-shadow: 0 3px 0 var(--barn-dark), 0 8px 16px rgba(157, 50, 32, .25);
+}
+.btn.ghost {
+  background: rgba(255, 255, 255, .7);
+  color: var(--ink);
+  box-shadow: inset 0 0 0 2px rgba(59, 36, 22, .25);
+}
+.btn.ghost:hover {
+  background: #fff;
+  transform: translateY(1px);
+}
+
+/* Chapter Sections */
+.chapter {
+  position: relative;
+  padding: 5.5rem 0;
+  overflow: hidden;
+}
+.chapter-barn {
+  background: linear-gradient(180deg, var(--cream) 0%, #eef4d6 45%, var(--cream) 100%);
+}
+.chapter-depot {
+  background: linear-gradient(180deg, var(--cream) 0%, var(--depot-bg) 45%, var(--cream) 100%);
+}
+.chapter-airways {
+  background: linear-gradient(180deg, var(--cream) 0%, var(--sky-bg) 52%, var(--cream) 100%);
+}
+
+/* Parallax Props inside Chapters */
+.chapter-bg-props {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+.prop {
+  position: absolute;
+  font-size: 2.4rem;
+  opacity: .42;
+  filter: drop-shadow(0 6px 8px rgba(59, 36, 22, .12));
+  will-change: transform;
+}
+.chapter .wrap { position: relative; z-index: 2; }
+
+/* Game Header Split */
+.game-head {
+  display: grid;
+  grid-template-columns: 1.08fr .92fr;
+  gap: 2.5rem;
+  align-items: center;
+  margin-bottom: 2.8rem;
+}
+.game-head.reverse {
+  grid-template-columns: .95fr 1.05fr;
+}
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+  font-weight: 800;
+  font-size: .82rem;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  padding: .38rem .9rem;
+  border-radius: 999px;
+  color: #fff;
+  margin-bottom: .9rem;
+}
+.status-barn { background: var(--leaf-deep); }
+.status-depot { background: var(--depot); }
+.status-air { background: var(--air); }
+
+h2 {
+  font-family: var(--serif);
+  font-size: clamp(2rem, 4.5vw, 3rem);
+  line-height: 1.08;
+  margin: 0 0 .7rem;
+  letter-spacing: -.015em;
+}
+.sub {
+  color: var(--ink-soft);
+  font-size: 1.08rem;
+  max-width: 38rem;
+  margin: 0 0 1.4rem;
+}
+.meta-note {
+  margin-top: .9rem;
+  font-size: .92rem;
+  color: var(--ink-soft);
+}
+
+/* Parallax Showcase Frame */
+.parallax-frame {
+  position: relative;
+  border-radius: 28px;
+  padding: 12px;
+  background: #fff;
+  box-shadow: var(--shadow-lg);
+  will-change: transform;
+}
+.parallax-frame img {
+  border-radius: 20px;
+  width: 100%;
+  object-fit: cover;
+}
+.parallax-frame.portrait {
+  max-width: 330px;
+  margin-inline: auto;
+}
+
+/* Facts Strip */
+.facts {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+  margin: 0 0 2.5rem;
+  padding: 0;
+  list-style: none;
+}
+.facts li {
+  background: var(--card);
+  border-radius: 20px;
+  box-shadow: var(--shadow);
+  text-align: center;
+  padding: 1.2rem .8rem;
+}
+.facts b {
+  display: block;
+  font-family: var(--serif);
+  font-size: 2rem;
+  line-height: 1.1;
+  color: var(--barn);
+}
+.facts span { color: var(--ink-soft); font-size: .92rem; font-weight: 600; }
+
+/* Feature Grid */
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.2rem;
+  margin-bottom: 2.5rem;
+}
+.card {
+  background: var(--card);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 1.5rem;
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
+}
+.card .ic {
+  width: 50px;
+  height: 50px;
+  display: grid;
+  place-items: center;
+  font-size: 1.65rem;
+  background: var(--leaf);
+  border-radius: 15px;
+  margin-bottom: .9rem;
+}
+.chapter-depot .card .ic { background: #fbe1cf; }
+.chapter-airways .card .ic { background: #d6ecfa; }
+.card h3 {
+  font-family: var(--serif);
+  font-size: 1.24rem;
+  margin: 0 0 .4rem;
+}
+.card p { margin: 0; color: var(--ink-soft); font-size: .96rem; }
+
+/* Screenshot Galleries */
+.gallery-label {
+  font-family: var(--serif);
+  font-size: 1.35rem;
+  margin: 0 0 .9rem;
+}
+.shots {
+  display: flex;
+  gap: 1.15rem;
+  overflow-x: auto;
+  padding: .4rem .2rem 1.2rem;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+}
+.shots figure {
+  flex: 0 0 auto;
+  width: min(230px, 60vw);
+  margin: 0;
+  scroll-snap-align: start;
+  cursor: zoom-in;
+}
+.shots.landscape figure {
+  width: min(360px, 82vw);
+}
+.shots img {
+  border-radius: 20px;
+  box-shadow: var(--shadow);
+  background: #fff;
+  transition: transform .2s ease;
+}
+.shots figure:hover img {
+  transform: scale(1.025);
+}
+.shots figcaption {
+  text-align: center;
+  font-weight: 700;
+  font-size: .92rem;
+  margin-top: .6rem;
+  color: var(--ink-soft);
+}
+
+/* Closing Studio Band */
+.band {
+  background: var(--ink);
+  color: var(--cream);
+  border-radius: 30px;
+  padding: 3.4rem 1.8rem;
+  text-align: center;
+  box-shadow: var(--shadow-lg);
+  margin: 2rem 0 3rem;
+}
+.band h2 { color: var(--cream); margin-bottom: .6rem; }
+.band p { color: #e8dcc0; max-width: 36rem; margin: 0 auto 1.7rem; }
+
+footer {
+  padding: 1.5rem 0 3.2rem;
+  text-align: center;
+  color: var(--ink-soft);
+  font-size: .93rem;
+}
+footer a { margin: 0 .65rem; font-weight: 600; }
+
+/* Lightbox Modal */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: rgba(29, 17, 10, .86);
+  backdrop-filter: blur(8px);
+  display: none;
+  place-items: center;
+  padding: 1.5rem;
+}
+.lightbox.open { display: grid; }
+.lightbox-inner {
+  position: relative;
+  max-width: min(92vw, 960px);
+  max-height: 88vh;
+  text-align: center;
+}
+.lightbox-inner img {
+  max-height: 78vh;
+  width: auto;
+  margin-inline: auto;
+  border-radius: 18px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, .45);
+}
+.lightbox-cap {
+  color: #fbf8e4;
+  font-weight: 700;
+  margin-top: .85rem;
+  font-size: 1rem;
+}
+.lightbox-close {
+  position: absolute;
+  top: -14px;
+  right: -14px;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 0;
+  background: #fff;
+  color: var(--ink);
+  font-size: 1.35rem;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, .3);
+}
+
+/* Reveal Animations */
+.js .reveal {
+  opacity: 0;
+  transform: translateY(26px);
+  transition: opacity .6s ease, transform .6s ease;
+}
+.js .reveal.in {
+  opacity: 1;
+  transform: none;
+}
+
+@media (max-width: 920px) {
+  .hero-grid, .game-head, .game-head.reverse {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+  .hero-lead, .sub { margin-inline: auto; }
+  .hero-pills { justify-content: center; }
+  .hero-collage { height: 340px; max-width: 460px; margin-inline: auto; }
+  .cc-barn { width: 155px; height: 245px; left: 0; top: 38px; }
+  .cc-depot { width: 220px; height: 122px; right: 0; top: 18px; }
+  .cc-air { width: 210px; height: 130px; right: 4%; bottom: 16px; }
+  .facts { grid-template-columns: repeat(2, 1fr); }
+  .grid-3 { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 600px) {
+  nav.main-nav { display: none; }
+  .grid-3 { grid-template-columns: 1fr; }
+  .hero-stage { padding-bottom: 5.5rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .js .reveal { opacity: 1; transform: none; transition: none; }
+  .btn, .jump-pill, .card, .shots img { transition: none; }
+}
 </style>
 </head>
 <body>
-<div class="sky" aria-hidden="true">
-  <div class="cloud c1" data-speed="0.10"></div>
-  <div class="cloud c2" data-speed="0.16"></div>
-  <div class="cloud c3" data-speed="0.07"></div>
-  <div class="hills h1" data-speed="0.05"><svg viewBox="0 0 1440 220" preserveAspectRatio="none"><path fill="#d8e9ab" d="M0 120 C240 40 420 40 640 100 S1080 170 1440 70 V220 H0Z"/></svg></div>
-  <div class="hills h2" data-speed="0.10"><svg viewBox="0 0 1440 220" preserveAspectRatio="none"><path fill="#bddb8c" d="M0 110 C200 170 480 40 760 90 S1200 160 1440 100 V220 H0Z"/></svg></div>
-  <div class="hills h3" data-speed="0.16"><svg viewBox="0 0 1440 220" preserveAspectRatio="none"><path fill="#9fca6e" d="M0 90 C260 20 520 150 800 90 S1220 30 1440 110 V220 H0Z"/></svg></div>
-</div>
-<a class="skip" href="#features">Skip to content</a>
-<div class="wrap">
-  <header class="top">
+<div class="scroll-progress" aria-hidden="true"><div class="scroll-progress-bar" id="progressBar"></div></div>
+<a class="skip" href="#barn">Skip to games</a>
+
+<header class="top">
+  <div class="wrap top-inner">
     <a class="brand" href="#top"><img src="img/icon-192.png" alt="" width="40" height="40">Erik Media</a>
-    <nav aria-label="Main">
-      <a href="#features">Features</a>
-      <a href="#screens">Screenshots</a>
+    <nav class="main-nav" aria-label="Main">
+      <a href="#barn">Pocket Barn</a>
+      <a href="#depot">Pocket Depot</a>
+      <a href="#airways">Pocket Airways</a>
       <a href="https://github.com/erikmedia/Privacy_Policy/blob/main/Pocket_Barn_Privacy_Policy.md">Privacy</a>
     </nav>
-  </header>
+  </div>
+</header>
 
-  <main id="top">
-    <div class="hero">
-      <div>
-        <span class="eyebrow">Free to play on Android</span>
-        <h1>Pocket Barn <span>Farming Game</span></h1>
-        <p class="lead">A cozy, clay-style farming game for your phone. Grow crops, fill orders, hire farmhands and run farm machines at your own calm pace.</p>
-        <div class="cta">
-          <a class="btn" href="https://play.google.com/store/apps/details?id=com.erikmedia.pocketbarn">Get it on Google Play</a>
-          <a class="btn ghost" href="#screens">See the farm</a>
-        </div>
-        <p class="note">Plays one-handed in portrait. Rewarded video ads are optional.</p>
-      </div>
-      <span class="float f1" data-speed="-0.08" aria-hidden="true">🥕</span>
-    <span class="float f2" data-speed="-0.14" aria-hidden="true">🌽</span>
-    <span class="float f3" data-speed="-0.05" aria-hidden="true">🍅</span>
-    <span class="float f4" data-speed="-0.11" aria-hidden="true">🎃</span>
-      <div class="hero-art" data-speed="-0.06">
-        <img src="img/01-grow-your-farm.jpg" alt="Pocket Barn: a clay-style farm with a barn, tractors and rows of crops" width="540" height="960">
-      </div>
+<main id="top">
+  <!-- HERO PARALLAX STAGE -->
+  <section class="hero-stage" aria-labelledby="hero-title">
+    <div class="parallax-sky" aria-hidden="true">
+      <div class="sun-glow" data-speed="0.06"></div>
+      <div class="cloud c1" data-speed="0.12"></div>
+      <div class="cloud c2" data-speed="0.18"></div>
+      <div class="cloud c3" data-speed="0.08"></div>
+      <div class="hills h1" data-speed="0.04"><svg viewBox="0 0 1440 180" preserveAspectRatio="none"><path fill="#d8e9ab" d="M0 100 C240 25 440 30 680 88 S1100 145 1440 55 V180 H0Z"/></svg></div>
+      <div class="hills h2" data-speed="0.09"><svg viewBox="0 0 1440 160" preserveAspectRatio="none"><path fill="#c4df94" d="M0 90 C220 140 500 25 780 78 S1220 130 1440 82 V160 H0Z"/></svg></div>
+      <div class="hills h3" data-speed="0.14"><svg viewBox="0 0 1440 140" preserveAspectRatio="none"><path fill="#fbf8e4" d="M0 80 C280 20 560 120 860 68 S1240 28 1440 88 V140 H0Z"/></svg></div>
     </div>
 
-    <ul class="facts reveal" aria-label="Game facts">
-      <li><b>15</b><span>crops to grow</span></li>
-      <li><b>4</b><span>seasons with rain and snow</span></li>
-      <li><b>8</b><span>machines to run</span></li>
-      <li><b>7</b><span>calm music tracks</span></li>
-    </ul>
+    <div class="wrap hero-grid">
+      <div>
+        <span class="studio-kicker">Erik Media · Cozy Mobile Sims</span>
+        <h1 id="hero-title">Handcrafted <span>Pocket Worlds</span></h1>
+        <p class="hero-lead">Relaxing, clay-style management games built for calm play on your phone. Start on the farm, organize a bustling warehouse, and get ready for takeoff.</p>
+        <div class="hero-pills">
+          <a class="jump-pill barn" href="#barn">Pocket Barn <small>Live</small></a>
+          <a class="jump-pill depot" href="#depot">Pocket Depot <small>Closed Testing</small></a>
+          <a class="jump-pill air" href="#airways">Pocket Airways <small>Soon</small></a>
+        </div>
+      </div>
 
-    <section id="features" aria-labelledby="f-h">
-      <h2 id="f-h">Everything a little farm needs</h2>
-      <p class="sub">Start with a barn, a few tiles and a handful of carrot seeds. Grow it into a farm that is entirely your own.</p>
-      <div class="grid">
-        <article class="card reveal"><div class="ic" aria-hidden="true">🌱</div><h3>Grow and harvest</h3><p>Till, plant, water, feed, weed and harvest 15 crops, from carrots and lettuce to tomatoes, corn and pumpkins. Every crop has its own needs.</p></article>
+      <div class="hero-collage" id="heroCollage" aria-label="Preview of Erik Media games">
+        <a href="#barn" class="collage-card cc-barn" data-depth="18" data-speed="-0.06">
+          <img src="img/01-grow-your-farm.jpg" alt="Pocket Barn clay-style farm">
+          <span class="collage-tag">Pocket Barn</span>
+        </a>
+        <a href="#depot" class="collage-card cc-depot" data-depth="32" data-speed="-0.11">
+          <img src="img/depot/feature.png" alt="Pocket Depot cozy warehouse tycoon">
+          <span class="collage-tag">Pocket Depot · Testing</span>
+        </a>
+        <a href="#airways" class="collage-card cc-air" data-depth="24" data-speed="-0.04">
+          <img src="img/airways/preview.jpg" alt="Pocket Airways clay airport preview">
+          <span class="collage-tag">Pocket Airways · Soon</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CHAPTER 1: POCKET BARN -->
+  <section id="barn" class="chapter chapter-barn" aria-labelledby="barn-h">
+    <div class="chapter-bg-props" aria-hidden="true">
+      <span class="prop" style="left:4%; top:12%;" data-speed="-0.08">🥕</span>
+      <span class="prop" style="right:6%; top:24%;" data-speed="-0.14">🌽</span>
+      <span class="prop" style="left:7%; bottom:18%;" data-speed="-0.06">🍅</span>
+      <span class="prop" style="right:8%; bottom:12%;" data-speed="-0.11">🎃</span>
+    </div>
+
+    <div class="wrap">
+      <div class="game-head">
+        <div class="reveal">
+          <span class="status-badge status-barn">Available Now on Google Play</span>
+          <h2 id="barn-h">Pocket Barn: Farming Game</h2>
+          <p class="sub">A cozy, clay-style farming game for your phone. Grow 15 crops, fill orders, hire farmhands and run farm machines at your own calm pace.</p>
+          <div style="display:flex; flex-wrap:wrap; gap:.85rem; align-items:center;">
+            <a class="btn" href="https://play.google.com/store/apps/details?id=com.erikmedia.pocketbarn">Get it on Google Play</a>
+            <a class="btn ghost" href="#barn-screens">Browse screenshots</a>
+          </div>
+          <p class="meta-note">Plays one-handed in portrait. Rewarded video ads are optional.</p>
+        </div>
+
+        <div class="parallax-frame portrait reveal" data-speed="-0.05">
+          <img src="img/01-grow-your-farm.jpg" alt="Pocket Barn: a clay-style farm with a barn, tractors and rows of crops" width="540" height="960">
+        </div>
+      </div>
+
+      <ul class="facts reveal" aria-label="Pocket Barn facts">
+        <li><b>15</b><span>crops to grow</span></li>
+        <li><b>4</b><span>seasons with rain &amp; snow</span></li>
+        <li><b>8</b><span>machines to run</span></li>
+        <li><b>7</b><span>calm music tracks</span></li>
+      </ul>
+
+      <div class="grid-3">
+        <article class="card reveal"><div class="ic" aria-hidden="true">🌱</div><h3>Grow and harvest</h3><p>Till, plant, water, feed, weed and harvest 15 crops, from carrots and lettuce to tomatoes, corn and pumpkins.</p></article>
         <article class="card reveal"><div class="ic" aria-hidden="true">📦</div><h3>Fill orders</h3><p>Gold, Silver and Bronze orders pay cash and points. Points unlock new crops, farmhands and bigger machines.</p></article>
-        <article class="card reveal"><div class="ic" aria-hidden="true">🚜</div><h3>Farmhands and machines</h3><p>Tillers, planters, sprayers and harvesters in 1-Row and 3-Row sizes. Hire farmhands and let jobs queue up.</p></article>
+        <article class="card reveal"><div class="ic" aria-hidden="true">🚜</div><h3>Farmhands &amp; machines</h3><p>Tillers, planters, sprayers and harvesters in 1-Row and 3-Row sizes. Hire farmhands and let jobs queue up.</p></article>
         <article class="card reveal"><div class="ic" aria-hidden="true">🏡</div><h3>Build your farm</h3><p>Buy land a tile at a time, move the seed bin, silo and tanks, and upgrade your fuel and water supply.</p></article>
-        <article class="card reveal"><div class="ic" aria-hidden="true">🎁</div><h3>Challenge and rewards</h3><p>Take on the daily Sponsor Challenge, keep your streak going and double your daily reward. Every video is optional.</p></article>
+        <article class="card reveal"><div class="ic" aria-hidden="true">🎁</div><h3>Challenge &amp; rewards</h3><p>Take on the daily Sponsor Challenge, keep your streak going and double your daily reward. Every video is optional.</p></article>
         <article class="card reveal"><div class="ic" aria-hidden="true">🍂</div><h3>Four seasons</h3><p>Spring to winter changes the colours of the whole farm. Rain waters your crops and snow covers the fields.</p></article>
       </div>
-    </section>
 
-    <section id="screens" aria-labelledby="s-h">
-      <h2 id="s-h">A peek at the farm</h2>
-      <p class="sub">Swipe through the screens.</p>
-      <div class="shots reveal" tabindex="0" aria-label="Screenshot gallery">
-        <figure><img loading="lazy" src="img/02-plant-water-harvest.jpg" alt="Planting, watering and harvesting crops" width="540" height="960"><figcaption>Plant, water, harvest</figcaption></figure>
-        <figure><img loading="lazy" src="img/03-machines-and-farmhands.jpg" alt="Farm machines and farmhands at work" width="540" height="960"><figcaption>Machines and farmhands</figcaption></figure>
-        <figure><img loading="lazy" src="img/04-orders-and-points.jpg" alt="Gold, Silver and Bronze orders" width="540" height="960"><figcaption>Orders and points</figcaption></figure>
-        <figure><img loading="lazy" src="img/05-boosts-and-daily-rewards.jpg" alt="Boosts and daily rewards" width="540" height="960"><figcaption>Boosts and rewards</figcaption></figure>
-        <figure><img loading="lazy" src="img/06-easy-farm-tour.jpg" alt="The friendly farm tour for new farmers" width="540" height="960"><figcaption>Easy farm tour</figcaption></figure>
-        <figure><img loading="lazy" src="img/07-four-seasons.jpg" alt="The same farm in four seasons" width="540" height="960"><figcaption>Four seasons</figcaption></figure>
-        <figure><img loading="lazy" src="img/08-build-your-farm.jpg" alt="Expanding and building your farm" width="540" height="960"><figcaption>Build your farm</figcaption></figure>
+      <h3 id="barn-screens" class="gallery-label">Peek inside Pocket Barn</h3>
+      <div class="shots reveal" tabindex="0" aria-label="Pocket Barn screenshot gallery">
+        <figure data-lightbox="img/02-plant-water-harvest.jpg" data-caption="Pocket Barn — Plant, water, harvest"><img src="img/02-plant-water-harvest.jpg" alt="Planting, watering and harvesting crops" width="540" height="960"><figcaption>Plant, water, harvest</figcaption></figure>
+        <figure data-lightbox="img/03-machines-and-farmhands.jpg" data-caption="Pocket Barn — Machines and farmhands"><img src="img/03-machines-and-farmhands.jpg" alt="Farm machines and farmhands at work" width="540" height="960"><figcaption>Machines and farmhands</figcaption></figure>
+        <figure data-lightbox="img/04-orders-and-points.jpg" data-caption="Pocket Barn — Gold, Silver and Bronze orders"><img src="img/04-orders-and-points.jpg" alt="Gold, Silver and Bronze orders" width="540" height="960"><figcaption>Orders and points</figcaption></figure>
+        <figure data-lightbox="img/05-boosts-and-daily-rewards.jpg" data-caption="Pocket Barn — Boosts and daily rewards"><img src="img/05-boosts-and-daily-rewards.jpg" alt="Boosts and daily rewards" width="540" height="960"><figcaption>Boosts and rewards</figcaption></figure>
+        <figure data-lightbox="img/06-easy-farm-tour.jpg" data-caption="Pocket Barn — Easy farm tour"><img src="img/06-easy-farm-tour.jpg" alt="The friendly farm tour for new farmers" width="540" height="960"><figcaption>Easy farm tour</figcaption></figure>
+        <figure data-lightbox="img/07-four-seasons.jpg" data-caption="Pocket Barn — Four seasons"><img src="img/07-four-seasons.jpg" alt="The same farm in four seasons" width="540" height="960"><figcaption>Four seasons</figcaption></figure>
+        <figure data-lightbox="img/08-build-your-farm.jpg" data-caption="Pocket Barn — Build your farm"><img src="img/08-build-your-farm.jpg" alt="Expanding and building your farm" width="540" height="960"><figcaption>Build your farm</figcaption></figure>
       </div>
-    </section>
+    </div>
+  </section>
 
+  <!-- CHAPTER 2: POCKET DEPOT -->
+  <section id="depot" class="chapter chapter-depot" aria-labelledby="depot-h">
+    <div class="chapter-bg-props" aria-hidden="true">
+      <span class="prop" style="left:5%; top:14%;" data-speed="-0.09">📦</span>
+      <span class="prop" style="right:6%; top:20%;" data-speed="-0.15">📋</span>
+      <span class="prop" style="left:8%; bottom:16%;" data-speed="-0.07">🪴</span>
+      <span class="prop" style="right:5%; bottom:14%;" data-speed="-0.12">🚚</span>
+    </div>
+
+    <div class="wrap">
+      <div class="game-head reverse">
+        <div class="parallax-frame reveal" data-speed="-0.05" data-lightbox="img/depot/feature.png" data-caption="Pocket Depot — Cozy Warehouse Tycoon Sim" style="cursor:zoom-in;">
+          <img src="img/depot/feature.png" alt="Pocket Depot clay-style warehouse with delivery truck, forklift and workers" width="1024" height="500">
+        </div>
+
+        <div class="reveal">
+          <span class="status-badge status-depot">Currently in Closed Testing</span>
+          <h2 id="depot-h">Pocket Depot</h2>
+          <p class="sub">Run &amp; grow your cozy warehouse! Organize shelves, manage stocks, hire friendly staff, fulfill orders, and expand your depot offline at your own pace.</p>
+          <p class="meta-note">Relaxing isometric warehouse tycoon sim. Play offline, manage your way.</p>
+        </div>
+      </div>
+
+      <div class="grid-3">
+        <article class="card reveal"><div class="ic" aria-hidden="true">📋</div><h3>Manage stocks &amp; orders</h3><p>Keep shelves stocked, track rack capacity, and fulfill incoming delivery orders smoothly as your depot grows busier.</p></article>
+        <article class="card reveal"><div class="ic" aria-hidden="true">👷</div><h3>Operations, HR &amp; boosts</h3><p>Hire and manage warehouse staff, invest in marketing, and trigger helpful boosts to keep crates moving.</p></article>
+        <article class="card reveal"><div class="ic" aria-hidden="true">🧱</div><h3>Expand your space</h3><p>Add new floor tiles, arrange storage racks and packing stations, and play offline whenever you want a calm break.</p></article>
+      </div>
+
+      <h3 class="gallery-label">Pocket Depot closed testing screenshots</h3>
+      <div class="shots landscape reveal" tabindex="0" aria-label="Pocket Depot screenshot gallery">
+        <figure data-lightbox="img/depot/phone-01.jpg" data-caption="Pocket Depot — Manage your busy, cozy warehouse"><img src="img/depot/phone-01.jpg" alt="Pocket Depot isometric warehouse shelves and staff" width="1024" height="576"><figcaption>Manage stocks &amp; play offline</figcaption></figure>
+        <figure data-lightbox="img/depot/phone-02.jpg" data-caption="Pocket Depot — Run &amp; grow your cozy pocket depot"><img src="img/depot/phone-02.jpg" alt="Pocket Depot title screen with delivery truck and warehouse" width="1024" height="576"><figcaption>Cozy tycoon sim</figcaption></figure>
+        <figure data-lightbox="img/depot/phone-03.jpg" data-caption="Pocket Depot — Hire staff, fulfill orders, expand space"><img src="img/depot/phone-03.jpg" alt="Pocket Depot Operations, HR, Marketing and Boosts menu" width="1024" height="576"><figcaption>Operations, HR &amp; Marketing</figcaption></figure>
+        <figure data-lightbox="img/depot/phone-04.jpg" data-caption="Pocket Depot — Organize &amp; grow your cozy warehouse"><img src="img/depot/phone-04.jpg" alt="Pocket Depot tablet view of expanded warehouse floor" width="1024" height="576"><figcaption>Organize &amp; expand</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- CHAPTER 3: POCKET AIRWAYS -->
+  <section id="airways" class="chapter chapter-airways" aria-labelledby="airways-h">
+    <div class="chapter-bg-props" aria-hidden="true">
+      <span class="prop" style="left:6%; top:16%;" data-speed="-0.10">✈️</span>
+      <span class="prop" style="right:7%; top:18%;" data-speed="-0.16">☁️</span>
+      <span class="prop" style="left:9%; bottom:18%;" data-speed="-0.07">🧳</span>
+      <span class="prop" style="right:6%; bottom:14%;" data-speed="-0.12">🛫</span>
+    </div>
+
+    <div class="wrap">
+      <div class="game-head">
+        <div class="reveal">
+          <span class="status-badge status-air">Coming Soon · In Development</span>
+          <h2 id="airways-h">Pocket Airways</h2>
+          <p class="sub">The next cozy chapter from Erik Media is preparing for takeoff. Build a charming miniature airport, dispatch colorful planes, and keep passengers smiling.</p>
+          <p class="meta-note">Concept preview shown — more updates coming soon.</p>
+        </div>
+
+        <div class="parallax-frame reveal" data-speed="-0.05" data-lightbox="img/airways/preview.jpg" data-caption="Pocket Airways — Concept Preview" style="cursor:zoom-in;">
+          <img src="img/airways/preview.jpg" alt="Pocket Airways clay-style miniature airport and colorful planes on a sunny runway" width="1280" height="720">
+        </div>
+      </div>
+
+      <div class="grid-3">
+        <article class="card reveal"><div class="ic" aria-hidden="true">🛫</div><h3>Fleet &amp; routes</h3><p>Unlock charming aircraft and connect cozy destinations on a calm, readable route map.</p></article>
+        <article class="card reveal"><div class="ic" aria-hidden="true">🧳</div><h3>Terminal flow</h3><p>Guide luggage carts, fuel trucks, and boarding gates so every departure feels smooth and satisfying.</p></article>
+        <article class="card reveal"><div class="ic" aria-hidden="true">☁️</div><h3>Same cozy DNA</h3><p>Handcrafted clay-style visuals, gentle pacing, and offline-friendly mobile play — just like Pocket Barn and Pocket Depot.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- STUDIO CLOSING BAND -->
+  <div class="wrap">
     <section class="band reveal" aria-labelledby="c-h">
-      <h2 id="c-h">Come and grow something</h2>
-      <p>Pocket Barn is free to play, with handcrafted clay-style 3D art and a relaxing pace.</p>
-      <a class="btn" href="https://play.google.com/store/apps/details?id=com.erikmedia.pocketbarn">Get it on Google Play</a>
+      <h2 id="c-h">Three Pocket Worlds. One Cozy Studio.</h2>
+      <p>Start farming today in Pocket Barn while Pocket Depot wraps up closed testing and Pocket Airways gears up for takeoff.</p>
+      <a class="btn" href="https://play.google.com/store/apps/details?id=com.erikmedia.pocketbarn">Play Pocket Barn on Google Play</a>
     </section>
-  </main>
 
-  <footer>
-    <p>&copy; 2026 Erik Media. Pocket Barn is a game by Erik Media.</p>
-    <p><a href="https://github.com/erikmedia/Privacy_Policy/blob/main/Pocket_Barn_Privacy_Policy.md">Privacy policy</a></p>
-  </footer>
+    <footer>
+      <p>&copy; 2026 Erik Media. Handcrafted pocket games.</p>
+      <p>
+        <a href="#barn">Pocket Barn</a>
+        <a href="#depot">Pocket Depot</a>
+        <a href="#airways">Pocket Airways</a>
+        <a href="https://github.com/erikmedia/Privacy_Policy/blob/main/Pocket_Barn_Privacy_Policy.md">Privacy policy</a>
+      </p>
+    </footer>
+  </div>
+</main>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Screenshot preview">
+  <div class="lightbox-inner">
+    <button class="lightbox-close" id="lightboxClose" aria-label="Close preview">&times;</button>
+    <img id="lightboxImg" src="" alt="">
+    <div class="lightbox-cap" id="lightboxCap"></div>
+  </div>
 </div>
+
 <script>
 (function () {
   var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var progressBar = document.getElementById("progressBar");
   var layers = [].slice.call(document.querySelectorAll("[data-speed]"));
+  var collage = document.getElementById("heroCollage");
+  var collageCards = collage ? [].slice.call(collage.querySelectorAll("[data-depth]")) : [];
+
+  var pointerX = 0, pointerY = 0, targetX = 0, targetY = 0;
   var ticking = false;
-  function update() {
-    var y = window.pageYOffset;
-    for (var i = 0; i < layers.length; i++) {
-      layers[i].style.transform = "translate3d(0," + (y * parseFloat(layers[i].getAttribute("data-speed"))).toFixed(1) + "px,0)";
+
+  function updateParallax() {
+    var y = window.pageYOffset || document.documentElement.scrollTop || 0;
+    var docH = document.documentElement.scrollHeight - window.innerHeight;
+    if (progressBar && docH > 0) {
+      progressBar.style.width = Math.min(100, Math.max(0, (y / docH) * 100)).toFixed(2) + "%";
+    }
+
+    if (!reduce) {
+      for (var i = 0; i < layers.length; i++) {
+        var el = layers[i];
+        var speed = parseFloat(el.getAttribute("data-speed")) || 0;
+        var rect = el.getBoundingClientRect();
+        var elCenter = rect.top + rect.height * 0.5;
+        var viewCenter = window.innerHeight * 0.5;
+        var isHeroEl = el.closest(".hero-stage") !== null;
+        var offset = isHeroEl ? (y * speed) : ((elCenter - viewCenter) * speed);
+        el.style.transform = "translate3d(0," + offset.toFixed(1) + "px,0)";
+      }
     }
     ticking = false;
   }
-  if (!reduce) {
-    window.addEventListener("scroll", function () { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
-    update();
+
+  function animateTilt() {
+    if (reduce || !collage) return;
+    pointerX += (targetX - pointerX) * 0.08;
+    pointerY += (targetY - pointerY) * 0.08;
+    for (var i = 0; i < collageCards.length; i++) {
+      var card = collageCards[i];
+      var depth = parseFloat(card.getAttribute("data-depth")) || 15;
+      var baseRot = card.classList.contains("cc-barn") ? -4 : (card.classList.contains("cc-depot") ? 3 : -2);
+      var tx = (pointerX * depth).toFixed(1);
+      var ty = (pointerY * depth).toFixed(1);
+      card.style.transform = "translate3d(" + tx + "px," + ty + "px,0) rotate(" + baseRot + "deg)";
+    }
+    requestAnimationFrame(animateTilt);
   }
+
+  if (!reduce) {
+    window.addEventListener("scroll", function () {
+      if (!ticking) {
+        ticking = true;
+        requestAnimationFrame(updateParallax);
+      }
+    }, { passive: true });
+
+    if (collage && window.matchMedia("(pointer: fine)").matches) {
+      collage.addEventListener("mousemove", function (e) {
+        var r = collage.getBoundingClientRect();
+        targetX = ((e.clientX - r.left) / r.width - 0.5) * 1.4;
+        targetY = ((e.clientY - r.top) / r.height - 0.5) * 1.4;
+      });
+      collage.addEventListener("mouseleave", function () {
+        targetX = 0;
+        targetY = 0;
+      });
+      requestAnimationFrame(animateTilt);
+    }
+    updateParallax();
+  }
+
+  // Reveal on scroll
   var items = document.querySelectorAll(".reveal");
   if (reduce || !("IntersectionObserver" in window)) {
     for (var k = 0; k < items.length; k++) items[k].classList.add("in");
   } else {
     var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
-    }, { threshold: 0.12 });
-    for (var j = 0; j < items.length; j++) { items[j].style.transitionDelay = ((j % 3) * 90) + "ms"; io.observe(items[j]); }
+      entries.forEach(function (e) {
+        if (e.isIntersecting) {
+          e.target.classList.add("in");
+          io.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.1 });
+    for (var j = 0; j < items.length; j++) {
+      items[j].style.transitionDelay = ((j % 3) * 80) + "ms";
+      io.observe(items[j]);
+    }
   }
+
+  // Lightbox
+  var lb = document.getElementById("lightbox");
+  var lbImg = document.getElementById("lightboxImg");
+  var lbCap = document.getElementById("lightboxCap");
+  var lbClose = document.getElementById("lightboxClose");
+
+  function openLightbox(src, cap) {
+    lbImg.src = src;
+    lbImg.alt = cap || "";
+    lbCap.textContent = cap || "";
+    lb.classList.add("open");
+    lbClose.focus();
+  }
+  function closeLightbox() {
+    lb.classList.remove("open");
+    lbImg.src = "";
+  }
+
+  var triggers = document.querySelectorAll("[data-lightbox]");
+  for (var t = 0; t < triggers.length; t++) {
+    triggers[t].addEventListener("click", function () {
+      openLightbox(this.getAttribute("data-lightbox"), this.getAttribute("data-caption"));
+    });
+  }
+  lbClose.addEventListener("click", closeLightbox);
+  lb.addEventListener("click", function (e) {
+    if (e.target === lb) closeLightbox();
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && lb.classList.contains("open")) closeLightbox();
+  });
 })();
 </script>
 </body>
